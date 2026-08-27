@@ -1,8 +1,10 @@
 # explain-and-unfold
 
-> A Claude Code skill that explains concepts from the ground up and unfolds problems into options — adapting to the reader's actual level. (Korean-language skill)
+> An agent skill that explains concepts from the ground up and unfolds problems into options — adapting to the reader's actual level. Works with Claude Code and Codex. (Korean-language skill)
 
-모르는 개념을 물으면 **뿌리부터 층을 올려가며** 설명하고, 만들거나 해결할 것을 물으면 **방법들을 펼쳐** 보이는 Claude Code 스킬입니다.
+모르는 개념을 물으면 **뿌리부터 층을 올려가며** 설명하고, 만들거나 해결할 것을 물으면 **방법들을 펼쳐** 보이는 에이전트 스킬입니다.
+
+마크다운 문서 셋뿐입니다. 실행 코드가 없습니다.
 
 ---
 
@@ -26,14 +28,14 @@ AI에게 개념을 물으면 대개 **정의부터** 나옵니다.
 git clone https://github.com/k153700-sys/explain-and-unfold.git
 ```
 
-받은 폴더를 스킬 자리에 둡니다.
+받은 폴더를 쓰는 도구의 스킬 자리에 둡니다.
 
-| | 자리 |
-|---|---|
-| 나만 쓴다 (모든 프로젝트) | `~/.claude/skills/explain-and-unfold/` |
-| 이 프로젝트에서만 쓴다 | `<프로젝트>/.claude/skills/explain-and-unfold/` |
+| 도구 | 나만 쓴다 (모든 프로젝트) | 이 프로젝트에서만 |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/explain-and-unfold/` | `<프로젝트>/.claude/skills/explain-and-unfold/` |
+| **Codex** | `~/.agents/skills/explain-and-unfold/` | `<프로젝트>/.agents/skills/explain-and-unfold/` |
 
-Windows에서 개인 자리는 `C:\Users\<사용자>\.claude\skills\` 입니다.
+Windows에서 `~`는 `C:\Users\<사용자>\` 입니다.
 
 `SKILL.md`가 그 폴더 바로 아래에 있어야 합니다.
 
@@ -43,6 +45,18 @@ explain-and-unfold/
 └── references/
     ├── explaining.md
     └── unfolding.md
+```
+
+두 도구가 `SKILL.md` 규격(frontmatter의 `name`·`description`)과 `references/` 구조를 똑같이 쓰기 때문에 **파일을 고치지 않고 그대로 넣으면 됩니다.**
+
+> 확인한 것은 이 둘입니다. 다른 도구에서도 자동으로 걸리지는 않더라도, 안의 내용을 규칙 파일(`CLAUDE.md`·`AGENTS.md`·Cursor rules 등)에 붙여 쓸 수 있습니다. 실행 코드가 없는 지시문이라서 그렇습니다.
+
+### Codex에서 더 확실하게 걸리게 하려면
+
+`AGENTS.md`에 한 줄 적어두면 됩니다.
+
+```markdown
+개념 설명이나 설계 요청이 들어오면 explain-and-unfold 스킬을 쓴다.
 ```
 
 ---
