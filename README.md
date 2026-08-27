@@ -24,18 +24,48 @@ AI에게 개념을 물으면 대개 **정의부터** 나옵니다.
 
 ## 설치
 
+### 가장 쉬운 길 — 쓰는 AI에게 시킵니다
+
+이 링크를 주면서 이렇게 말하면 됩니다.
+
+> https://github.com/k153700-sys/explain-and-unfold 를 **개인 스킬로** 깔아줘. 모든 프로젝트에서 쓰게.
+
+「개인 스킬로」를 빼면 AI가 어디에 깔지 되묻습니다. 그 한 마디가 갈림길을 없앱니다.
+
+### 직접 깔기 — 자리를 지정해서 받습니다
+
+받아서 옮기지 말고 처음부터 스킬 자리로 받으면 한 걸음입니다.
+
+**Claude Code**
 ```bash
-git clone https://github.com/k153700-sys/explain-and-unfold.git
+git clone https://github.com/k153700-sys/explain-and-unfold.git ~/.claude/skills/explain-and-unfold
 ```
 
-받은 폴더를 쓰는 도구의 스킬 자리에 둡니다.
+**Codex**
+```bash
+git clone https://github.com/k153700-sys/explain-and-unfold.git ~/.agents/skills/explain-and-unfold
+```
 
-| 도구 | 나만 쓴다 (모든 프로젝트) | 이 프로젝트에서만 |
-|---|---|---|
-| **Claude Code** | `~/.claude/skills/explain-and-unfold/` | `<프로젝트>/.claude/skills/explain-and-unfold/` |
-| **Codex** | `~/.agents/skills/explain-and-unfold/` | `<프로젝트>/.agents/skills/explain-and-unfold/` |
+| | 자리 |
+|---|---|
+| 모든 프로젝트에서 쓴다 | 위 명령 그대로 |
+| 이 프로젝트에서만 쓴다 | `~` 자리에 프로젝트 경로 — `<프로젝트>/.claude/skills/explain-and-unfold` |
 
-Windows에서 `~`는 `C:\Users\<사용자>\` 입니다.
+> Windows PowerShell이면 `~` 대신 `$env:USERPROFILE`을 씁니다. Git Bash에서는 `~` 그대로 됩니다.
+
+### 갱신
+
+`.git`이 함께 들어가므로 그 폴더에서 당겨오면 됩니다.
+
+```bash
+cd ~/.claude/skills/explain-and-unfold && git pull
+```
+
+### git이 없다면
+
+GitHub 페이지에서 **Code → Download ZIP**으로 받아 압축을 풀고, `explain-and-unfold` 폴더를 위 자리에 둡니다.
+
+---
 
 `SKILL.md`가 그 폴더 바로 아래에 있어야 합니다.
 
